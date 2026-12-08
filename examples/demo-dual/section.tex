@@ -1,0 +1,193 @@
+%% section.tex
+%% 示例章节：把八个小节能出现的格式都摆一遍，文字与数值全部是占位示例。
+%% 内容清单：
+%%   一、实验目的      enumerate
+%%   二、实验内容      enumerate
+%%   三、原理与说明    图（含并排子图）、行内公式、编号公式、多行 align、矩阵
+%%   四、实验步骤      enumerate + 代码块（C）
+%%   五、讨论          三线表、合并单元格表、自动换行表、误差百分比
+%%   六、结论          itemize + 脚注
+%%   七、安全说明      模板固定原文
+%%   八、思考题        有序列表嵌套
+%% 作者：示例甲        日期：2026-01-01
+%% 不变量：
+%%   图表一律 \caption、\label 紧跟，正文用 \ref 引用
+%%   公式用 \tag 手写编号，多行公式用 align 环境
+%%   所有数值与图为示例，交付前必须换成真实数据
+\section{实验一 示例实验}
+
+\subsection{实验目的}
+\begin{enumerate}
+    \item 观察示例现象，记录示例物理量随示例条件的变化。
+    \item 测定示例参量，并与示例理论值比较。
+    \item 了解示例仪器的工作原理与操作边界。
+\end{enumerate}
+
+\subsection{实验内容}
+\begin{enumerate}
+    \item 搭建示例测量回路，按第四节步骤逐项记录数据。
+    \item 改变示例条件三次，每次记录一组示例读数。
+    \item 用示例公式处理数据，给出示例误差。
+\end{enumerate}
+
+\subsection{实验原理与说明}
+
+\subsubsection{实验仪器}
+示例信号源一台、示例测量仪一台、示例连接件若干。仪器布置如图~\ref{fig:layout} 所示，
+两种示例接法对比见子图~\ref{fig:subA} 与~\ref{fig:subB}。
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figures/njust-banner.png}
+    \caption{示例图：仪器布置示意图（换成实际布置图）}
+    \label{fig:layout}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/njust-banner.png}
+        \caption{示例接法甲}
+        \label{fig:subA}
+    \end{subfigure}\hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{figures/njust-banner.png}
+        \caption{示例接法乙}
+        \label{fig:subB}
+    \end{subfigure}
+    \caption{示例并排子图：两种接法的对比}
+    \label{fig:compare}
+\end{figure}
+
+\subsubsection{原理}
+行内公式示例：设示例量为 $x$，其理论值为 $x_0$，则相对偏差定义如式~\eqref{eq:rel}。
+
+\begin{equation}
+    \delta = \frac{x - x_0}{x_0} \times 100\%
+    \tag{1}
+    \label{eq:rel}
+\end{equation}
+
+多行对齐公式示例（用于推导链）：
+
+\begin{align}
+    u(t) &= A\cos(\omega t + \varphi) \tag{2} \\
+    A    &= \sqrt{a^2 + b^2} \tag{3} \\
+    \varphi &= \arctan\frac{b}{a} \tag{4}
+\end{align}
+
+矩阵与矢量示例：
+
+\[
+    \begin{bmatrix}
+        \varepsilon_{11} & \varepsilon_{12} \\
+        \varepsilon_{21} & \varepsilon_{22}
+    \end{bmatrix}
+    \begin{bmatrix}
+        E_x \\ E_y
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        D_x \\ D_y
+    \end{bmatrix}
+    \tag{5}
+\]
+
+带加粗矢量的示例：$\bm{E} = \bm{E}_0 e^{-j\bm{k}\cdot\bm{r}}$。
+
+\subsection{实验步骤}
+\begin{enumerate}
+    \item 按图~\ref{fig:layout} 连接仪器，确认示例指示灯状态正常。
+    \item 将示例条件设为初始值，稳定后读取并记录数据。
+    \item 按示例增量改变条件，重复测量三次；示例读取程序如下。
+\end{enumerate}
+
+\begin{lstlisting}[language=C, caption={示例代码：读取一组数据}, label={lst:read}]
+/* 示例：读取一组数据并写入表格 */
+for (int i = 0; i < N; ++i) {
+    sample[i] = readInstrument(channel);   /* 示例读数 */
+    if (sample[i] < 0) {                   /* 示例：负值视为无效 */
+        valid[i] = false;
+        continue;
+    }
+    valid[i] = true;
+}
+\end{lstlisting}
+
+\subsection{讨论}
+
+\subsubsection{数据分析}
+测量结果见表~\ref{tab:main}，两种条件的对比见表~\ref{tab:multi}，
+长说明用表~\ref{tab:long}。
+
+\begin{table}[h]
+    \centering
+    \caption{示例三线表：主要测量结果}
+    \label{tab:main}
+    \begin{tabular}{lccc}
+        \toprule
+        示例项目 & 第一次 & 第二次 & 第三次 \\
+        \midrule
+        示例量 $x$        & 0.00 & 0.00 & 0.00 \\
+        示例量 $y$        & 0.00 & 0.00 & 0.00 \\
+        示例偏差 $\delta$ & 0.0\% & 0.0\% & 0.0\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{示例合并单元格表：两种条件对比}
+    \label{tab:multi}
+    \begin{tabular}{cccc}
+        \toprule
+        \multirow{2}{*}{示例条件} & \multicolumn{2}{c}{示例结果} & \multirow{2}{*}{备注} \\
+        \cmidrule(lr){2-3}
+         & 示例甲 & 示例乙 & \\
+        \midrule
+        条件一 & 0.00 & 0.00 & 示例 \\
+        条件二 & 0.00 & 0.00 & 示例 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \caption{示例自动换行表：长说明}
+    \label{tab:long}
+    \begin{tabularx}{\textwidth}{cX}
+        \toprule
+        示例序号 & 示例说明（长文本自动换行，列宽按页面自适应） \\
+        \midrule
+        1 & 这里是一段较长的示例说明文字，用来演示表格单元格在页面宽度不足时如何自动折行，而不是把文字挤出页面边界。 \\
+        2 & 同样是一段示例说明，内容无实际含义，只用于检查排版效果。 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{误差分析}
+由式~\eqref{eq:rel} 计算，示例相对偏差为 0.0\%。
+示例误差的主要来源是示例因素甲，改进办法是示例办法一；
+次要来源是示例因素乙，改进办法是示例办法二。
+
+\subsection{结论}
+\begin{itemize}
+    \item 示例现象与示例理论一致，示例参量测得 0.00。
+    \item 示例条件下重复性良好，示例偏差小于 0.0\%。
+    \item 示例结论仅对示例条件成立\footnote{示例脚注：实际结论应写明适用范围。}。
+\end{itemize}
+
+\subsection{安全说明}
+微波辐射限值 10 mW/cm²。禁止在设备通电时拆接波导管；禁止直视开口波导；实验结束先断源再离场。
+
+\subsection{思考题}
+\begin{enumerate}
+    \item 示例思考题之一：说明示例现象与示例参量的关系。
+    \begin{enumerate}
+        \item 示例小问 (a)：写出关系式。
+        \item 示例小问 (b)：讨论适用条件。
+    \end{enumerate}
+    \item 示例思考题之二：给出示例推导与结论。
+\end{enumerate}

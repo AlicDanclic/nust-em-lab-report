@@ -1,0 +1,48 @@
+%% cover.tex
+%% 封面与目录：校名图、课程名、信息表、提交日期，随后进入目录页。
+%% 内容清单：
+%%   figures/njust-banner.png   校名图，宽 0.9\textwidth
+%%   \zihao{0}                  课程名用初号，是封面唯一的大字
+%%   信息表                     由 make_report.py 按单/双人生成
+%%   提交日期                   取机器时钟，长格式
+%%   \tableofcontents           目录页，需编译两遍才有页码
+%% 作者：示例甲        日期：2026-01-01
+%% 不变量：
+%%   表格的列数与 \cline 范围必须匹配，否则横线会错位到下一列；
+%%     改列宽时两处要一起改
+%%   姓名学号只从封面信息表注入，正文不得再硬编码
+%%   封面与目录页都要 \thispagestyle{empty}，否则页眉会出现在封面上
+\author{}
+\date{}
+\begin{document}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=.9\textwidth]{figures/njust-banner.png}
+\end{figure}
+\thispagestyle{empty}
+
+\begin{center}
+\begin{songti}
+\zihao{0}\textbf{示例课程}\\\ \\\ \\\
+\zihao{3}
+\renewcommand\arraystretch{1.5}   % 表格行距放大到 1.5，否则信息表挤在封面中部
+\begin{tabular}{p{1.7cm}p{0.2cm}p{3.5cm}p{1.7cm}p{0.2cm}p{3.5cm}}
+成\ \ 员&\textbf{:}&\ \ \ \ 示例甲&学\  \ 号&\textbf{:}&000000000001\\\cline{3-3}\cline{6-6}
+成\ \ 员&\textbf{:}&\ \ \ \ 示例乙&学\  \ 号&\textbf{:}&000000000002\\\cline{3-3}\cline{6-6}
+学\  \ 院&\textbf{:}&\multicolumn{4}{c}{示例学院}\\\cline{3-6}
+专\ \ 业&\textbf{:}&\multicolumn{4}{c}{示例专业}\\\cline{3-6}
+班\ \ 级&\textbf{:}&\multicolumn{4}{c}{0000000000}\\\cline{3-6}
+题 \ \ 目&\textbf{:}&\multicolumn{4}{c}{示例实验报告}\\\cline{3-6}
+
+\end{tabular}\\
+% 弹性填充：把日期压在本页底部；固定空行在双人版（多一行表格）会把日期挤到下一页
+\vspace*{\fill}
+2026\ 年\ 1月 1日
+\end{songti}
+\end{center}
+\newpage
+\thispagestyle{empty}
+
+\tableofcontents
+\newpage

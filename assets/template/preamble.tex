@@ -1,0 +1,127 @@
+%% preamble.tex
+%% 导言区：页面几何、字体、标题样式、图表编号、页眉页脚、宏包与目录样式。
+%% 内容清单：
+%%   \geometry         A4 双面，边距与页眉预留
+%%   \setCJKmainfont   中文字体由脚本探测本机可用项后注入
+%%   titlesec 块         节/小节/小小节样式，由 --title-style 选择
+%%   enumitem          列表缩进与间距，去掉默认的多余垂直空白
+%%   fancyhdr          双面页眉，四角内容按单人/双人分别注入
+%%   编号块             图表编号前缀，由 --label-style 选择
+%%   titletoc          目录条目样式与「目录」标题
+%% 作者：__AUTHOR_1__        日期：__DATE__
+%% 不变量：
+%%   页眉里的姓名学号只能来自脚本注入的作者字段，不写死在导言区；
+%%     双人版若只写一位，另一位组员的每个跨页都会缺名，这是最常见的返工点
+%%   图表编号前缀依赖 \thesection，改标题编号规则会连带改变「图 1-2」的含义
+%%   页眉横线必须为 0 pt，本模板的版式不含横线
+\documentclass[12pt,a4paper,twoside]{article}
+\usepackage[UTF8]{ctex}
+\usepackage[page,title,titletoc,header]{appendix}
+
+% 页面
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    left=25mm,           % 双面装订：左右等宽，装订后内侧不至于压字
+    right=25mm,
+    top=30mm,            % 上方留给 20mm 页眉，正文起点落在下边距之内
+    bottom=24mm,
+    headheight=20mm,
+    headsep=20mm,
+    footskip=20mm
+}
+
+% 字体
+\usepackage{fontspec}
+\setmainfont{__MAIN_FONT__}
+\setCJKmainfont{__CJK_FONT__}
+
+% 标题样式（由 --title-style 选择，见 make_report.py）
+__TITLE_BLOCK__
+
+% 列表
+\usepackage{enumitem}
+\setlist[enumerate]{
+  wide, labelwidth=!, labelindent=0pt, itemindent=0pt,
+  % 让续行的缩进与首行文字对齐，否则换行后左缘参差
+  listparindent=\parindent, labelsep=0.5em,
+  % 逐条目的实验步骤不需要额外段距，默认值会把列表拉成两倍长
+  parsep=0pt, topsep=0pt, partopsep=0pt
+}
+
+% 行距
+\usepackage{setspace}
+\renewcommand{\baselinestretch}{1.25}   % 模板规定的 1.25 倍行距
+
+% 页眉页脚
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}      % 本模板无页眉横线，加上即版式不符
+% 四角页眉按单人/双人两套方案注入，见 make_report.py 的 HEADER_BLOCKS
+__HEADER_BLOCK__
+% 取节标题原文，避免 \leftmark 带出「1.」这样的小节编号
+\renewcommand{\sectionmark}[1]{\markboth{#1}{#1}}
+\fancyfoot[C]{\songti\zihao{5}\thepage}
+
+% 宏包
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{bm}                        % 矢量符号加粗，电磁场公式常用
+\usepackage[labelsep=space]{caption}   % 「图 1-2」与标题之间只留一个空格
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{bigstrut}
+\usepackage{cite}
+\usepackage{textcomp}
+\usepackage{indentfirst}               % 中文习惯：每节首段也缩进
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{listingsutf8}
+% 代码块样式：五号等宽、细边框、行号可选、支持中文注释
+\lstset{
+    basicstyle=\ttfamily\zihao{5},
+    captionpos=b,
+    numbers=left,
+    numberstyle=\zihao{-5}\color{gray},
+    frame=single,
+    rulecolor=\color{gray},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    columns=flexible,
+}
+\usepackage{float}
+\usepackage[section]{placeins}         % 防止图表漂到下一节
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue]{hyperref}
+\usepackage{titletoc}
+\usepackage{url}
+
+% 编号（由 --label-style 选择）
+__LABEL_BLOCK__
+% 公式仍按节编号（1.1 形式），与图表前缀规则无关
+\numberwithin{equation}{section}
+\renewcommand\figurename{\songti\zihao{5} 图}   % 五号字，与正文区分
+\renewcommand\tablename{\songti\zihao{5} 表}
+
+% 目录样式
+\contentsmargin{0pt}
+\titlecontents{section}[0pt]{\songti\zihao{4}\bfseries\vspace{2pt}}
+  {\thecontentslabel\ }{}{\hfill\contentspage}
+% 层级缩进 2em / 4em，让三级目录的从属关系一眼可辨
+\titlecontents{subsection}[2em]{\songti\zihao{-4}\vspace{1pt}}
+  {\thecontentslabel\ }{}{\hfill\contentspage}
+\titlecontents{subsubsection}[4em]{\songti\zihao{-4}\vspace{1pt}}
+  {\thecontentslabel\ }{}{\hfill\contentspage}
+
+% 目录标题：三号加粗居中，与正文节标题区分
+\makeatletter
+\renewcommand\tableofcontents{%
+    \section*{\centering\songti\zihao{3}\bfseries\vspace{18pt}目录\vspace{18pt}}%
+    \@starttoc{toc}%
+}
+\makeatother

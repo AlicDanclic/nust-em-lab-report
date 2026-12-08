@@ -1,0 +1,38 @@
+%% section.tex
+%% 一个实验的章节骨架：只给八个小节标题与层级，正文由作者填写。
+%% 内容清单：
+%%   实验标题                   由 --section-title 注入，写在 \section 里
+%%   一、实验目的 / 二、实验内容 / 三、实验原理与说明（仪器+原理）
+%%   四、实验步骤 / 五、讨论（数据分析+误差分析）/ 六、结论
+%%   七、安全说明 / 八、思考题
+%% 作者：__AUTHOR_1__        日期：__DATE__
+%% 不变量：
+%%   八节顺序固定，老师批改时按这个骨架对照，调换即缺分项
+%%   小节的「一、二、三」由 --title-style 控制；numbered 样式下会显示编号，
+%%     两种样式的层级一致性都由导言区保证，本文件只管骨架
+%%   数据表一律 \caption 在上、\label 紧跟，正文用 \ref 引用
+\section{__SECTION_TITLE__}
+
+\subsection{实验目的}
+
+\subsection{实验内容}
+
+\subsection{实验原理与说明}
+\subsubsection{实验仪器}
+
+\subsubsection{原理}
+
+\subsection{实验步骤}
+
+\subsection{讨论}
+\subsubsection{数据分析}
+
+\subsubsection{误差分析}
+
+\subsection{结论}
+
+\subsection{安全说明}
+% 本节是模板固定原文，不是待填内容：限值与禁忌都来自实验室规程
+微波辐射限值 10 mW/cm²。禁止在设备通电时拆接波导管；禁止直视开口波导；实验结束先断源再离场。
+
+\subsection{思考题}

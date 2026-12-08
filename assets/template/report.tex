@@ -1,0 +1,16 @@
+%% report.tex
+%% 编译入口：串联 preamble → cover → section，是本模板唯一可编译的文件。
+%% 内容清单：
+%%   preamble  页面几何、字体、标题样式、图表编号、页眉页脚、宏包
+%%   cover     校名图、课程名、信息表、提交日期、目录
+%%   section   一个实验一节；多实验复制成 section-2.tex 再 \input
+%% 作者：__AUTHOR_1__        日期：__DATE__
+%% 不变量：
+%%   必须用 xelatex 编译（ctex + fontspec），pdflatex 会因中文字体直接失败
+%%   \input 的文件名与 make_report.py 写出的文件名一致，改名需同步脚本
+%%   必须编译两遍才有目录页码与交叉引用，build_report.py 已处理
+\input{preamble}
+\input{cover}
+
+\input{section}
+\end{document}
